@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b10"><title>Xcortex Verify Pro · NEXUS</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{color-scheme:dark;--bg:#090b10;--blue:#4f7cff;--muted:#98a3b8;--line:#ffffff16;--panel:rgba(20,26,39,.78)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 14px 44px;background:radial-gradient(ellipse at 50% -15%,#203568 0,transparent 48%),radial-gradient(ellipse at 100% 100%,#102044,transparent 35%),var(--bg);color:#f5f7ff;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:700px;margin:auto}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.08em;margin:0 0 28px}.logo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#7195ff,#3154d4);box-shadow:0 8px 30px #4f7cff55}.tag{margin-left:auto;color:#a9bdff;border:1px solid #4f7cff55;background:#4f7cff16;border-radius:99px;padding:5px 9px;font-size:10px}h1{font-size:clamp(30px,7vw,43px);line-height:1.07;letter-spacing:-.05em;margin:0 0 10px}.muted{color:var(--muted)}.glass{margin-top:24px;padding:clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,rgba(28,35,51,.88),var(--panel));backdrop-filter:blur(22px);box-shadow:0 25px 80px #0007,inset 0 1px #ffffff0b}.tabs{display:flex;padding:5px;background:#090e18;border:1px solid var(--line);border-radius:13px;margin-bottom:22px}.tab{flex:1;padding:11px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:700}.tab.active{background:#263c79;color:white}.progress{height:5px;background:#ffffff13;border-radius:9px;margin:6px 0 23px;overflow:hidden}.bar{height:100%;width:33.33%;background:linear-gradient(90deg,#4f7cff,#91adff);transition:width .25s}.head{display:flex;justify-content:space-between;margin-bottom:16px}.head b{font-size:17px}.head span,.hint{font-size:12px;color:var(--muted)}.field{margin:0 0 16px}label{display:block;font-size:13px;font-weight:650;margin-bottom:7px;color:#dce4f7}input,textarea,select{width:100%;border:1px solid #ffffff20;background:#0b111d;color:#f5f7ff;border-radius:12px;padding:13px 14px;font:inherit;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4f7cff22}textarea{min-height:95px;resize:vertical}.choice{display:flex;gap:10px;align-items:flex-start;padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:12px;background:#0b111d;cursor:pointer}.choice input{width:auto;margin:4px 0 0;accent-color:var(--blue)}.choice:has(input:checked){border-color:var(--blue);background:#17284d}.actions{display:flex;gap:9px;margin-top:22px}.btn{border:0;border-radius:12px;padding:13px 17px;font-weight:750;cursor:pointer}.primary{flex:1;background:linear-gradient(135deg,#628aff,#3d62e4);color:white;box-shadow:0 8px 25px #416bff35}.secondary{background:#ffffff10;color:#e3eaff;border:1px solid var(--line)}.btn:disabled{opacity:.55}.hide{display:none!important}.msg{font-size:13px;margin-top:12px}.err{color:#ff879b}.ok{color:#5ce5ae}.notice,.captcha,.result{padding:14px;border:1px solid var(--line);border-radius:13px;background:#0b111d;margin-top:16px}.notice{font-size:12px;color:#b8c2d5}.notice b{color:#fff}.captcha input{padding:0;border:0;box-shadow:none;accent-color:var(--blue)}.captchahead{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.pill{display:inline-block;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:800}.pending{color:#ffd16b;background:#ffd16b20}.approved{color:#5ce5ae;background:#38d99620}.rejected{color:#ff8296;background:#ff637d20}.foot{text-align:center;color:#68758d;font-size:11px;margin-top:18px}
+@media(max-width:520px){body{padding:15px 10px 30px}.glass{border-radius:20px}.actions{position:sticky;bottom:7px;padding:7px;background:#0b111de8;border-radius:14px;backdrop-filter:blur(14px)}}
+</style></head><body><main class="wrap">
+<div class="brand"><div class="logo">N</div>NEXUS <span style="color:#83a0ff">VERIFY</span><span class="tag">XCORTEX VERIFY PRO</span></div>
+<h1>Подтвердите свой<br><span style="color:#7d9dff">NEXUS аккаунт.</span></h1><p class="muted">Заполните короткую анкету. Каждую заявку рассматривает модератор.</p>
+<div class="glass">
+<div class="tabs"><button class="tab active" id="applyTab">Подать заявку</button><button class="tab" id="statusTab">Проверить статус</button></div>
+<section id="apply">
+<div class="progress"><div class="bar" id="bar"></div></div>
+<form id="form" novalidate>
+<div class="step" data-step="0"><div class="head"><b>01 · Идентификация</b><span>Шаг 1 из 3</span></div>
+<div class="field"><label for="username">Ник NEXUS chat *</label><input id="username" maxlength="32" placeholder="@username" required></div>
+<div class="field"><label for="display">Отображаемое имя *</label><input id="display" maxlength="60" required></div>
+<div class="field"><label for="source">Откуда перешли в NEXUS chat? *</label><select id="source" required><option value="">Выберите источник</option><option>Личный статус/история основателя</option><option>Канал XCORTEX</option><option>Пригласил друг в чате</option><option>Поиск / другое</option></select></div>
+<div class="field"><label for="details">Уточните источник перехода *</label><textarea id="details" minlength="8" maxlength="500" required placeholder="Название чата, ник пригласившего или что было изображено в посте/статусе…"></textarea></div>
+<div class="field"><label for="contact">Контакт MAX / Telegram (необязательно)</label><input id="contact" maxlength="100" placeholder="@telegram или контакт MAX"></div></div>
+<div class="step hide" data-step="1"><div class="head"><b>02 · Контрольные вопросы</b><span>Шаг 2 из 3</span></div>
+<div class="field"><label>Выберите ровно две реальные функции NEXUS *</label>
+<label class="choice"><input type="checkbox" name="features" value="NBML">Язык ботов NBML и кастомные JS-модули</label>
+<label class="choice"><input type="checkbox" name="features" value="MINING">Встроенный майнинг криптовалюты</label>
+<label class="choice"><input type="checkbox" name="features" value="MULTI">Переключение до 5 аккаунтов без пароля</label>
+<label class="choice"><input type="checkbox" name="features" value="STARLINK">Голосовые звонки через спутник Starlink</label>
+<label class="choice"><input type="checkbox" name="features" value="SBP">Оплата через СБП внутри чата</label>
+<div class="hint">Владелец проекта должен настроить реальные ответы в массиве CORRECT_FEATURES в скрипте.</div></div>
+<div class="field"><label for="support">Куда писать при багах? *</label><select id="support" required><option value="">Выберите ответ</option><option value="@pomosh">@pomosh / Приёмная Xcortex</option><option value="@admin">@admin</option><option value="@nexusx">@nexusx</option><option value="other">В любой публичный канал</option></select></div>
+<div class="field"><label for="purpose">Зачем вам аккаунт? Планируете создавать каналы или ботов? *</label><textarea id="purpose" minlength="15" maxlength="1200" required placeholder="Ответьте своими словами…"></textarea></div></div>
+<div class="step hide" data-step="2"><div class="head"><b>03 · Проверка и отправка</b><span>Шаг 3 из 3</span></div>
+<p class="muted">Передвиньте ползунок до конца, чтобы подтвердить активность.</p>
+<div class="captcha"><div class="captchahead"><span>Проверка активности</span><b id="captchaValue">0%</b></div><input id="captcha" type="range" min="0" max="100" value="0"></div>
+<div class="notice"><b>🔒 Безопасность</b><br>Xcortex и @nexusx никогда не запрашивают пароли и коды из SMS. Не сообщайте их никому.</div><div class="hint" id="review"></div></div>
+<div class="actions"><button type="button" class="btn secondary hide" id="back">Назад</button><button type="button" class="btn primary" id="next">Продолжить</button><button type="submit" class="btn primary hide" id="send">Отправить заявку</button></div><div class="msg" id="message" aria-live="polite"></div>
+</form></section>
+<section id="status" class="hide"><div class="field"><label for="lookup">Ваш ник NEXUS chat</label><input id="lookup" placeholder="@username" maxlength="32"></div><button class="btn primary" id="check" style="width:100%">Проверить статус</button><div id="statusResult"></div><p class="hint">Показывается последняя заявка с указанным ником.</p></section>
+</div><div class="foot">XCORTEX · NEXUS CHAT · VERIFY PRO</div></main>
+<script>
+/* SUPABASE: вставьте URL и публичный anon key проекта */
+const SUPABASE_URL="https://ifsokgkfatghsxeoqofl.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_WlIcNs2dJz_Se_wJEXM-FA_5IFGi8OL";
+/* ОБЯЗАТЕЛЬНО замените на две функции, которые действительно существуют в NEXUS */
+const CORRECT_FEATURES=["NBML","MULTI"];
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const $=id=>document.getElementById(id);let current=0;const started=Date.now();
+const stepEls=[...document.querySelectorAll(".step")];
+function showStep(n){current=n;stepEls.forEach((x,i)=>x.classList.toggle("hide",i!==n));$("bar").style.width=((n+1)*100/3)+"%";$("back").classList.toggle("hide",n===0);$("next").classList.toggle("hide",n===2);$("send").classList.toggle("hide",n!==2);if(n===2)$("review").textContent="Проверьте введённые данные. После отправки заявка попадёт модераторам."}
+function message(t,bad=false){$("message").textContent=t;$("message").className="msg "+(bad?"err":"ok")}
+function valid(n){if(n===0){for(const id of ["username","display","source","details"]){const el=$(id);if(!el.value.trim()){el.focus();message("Заполните все обязательные поля.",true);return false}}if(!/^@?[a-zA-Z0-9_.-]{2,32}$/.test($("username").value.trim())){message("Некорректный формат ника.",true);$("username").focus();return false}if($("details").value.trim().length<8){message("Добавьте больше деталей об источнике.",true);return false}}
+if(n===1){const chosen=[...document.querySelectorAll('[name=features]:checked')];if(chosen.length!==2){message("Нужно выбрать ровно две функции.",true);return false}if(!$("support").value||$("purpose").value.trim().length<15){message("Ответьте на все обязательные вопросы.",true);return false}}return true}
+$("next").onclick=()=>{if(valid(current)){showStep(current+1);message("")}};$("back").onclick=()=>showStep(current-1);
+$("captcha").oninput=e=>$("captchaValue").textContent=e.target.value+"%";
+$("applyTab").onclick=()=>{$("apply").classList.remove("hide");$("status").classList.add("hide");$("applyTab").classList.add("active");$("statusTab").classList.remove("active")};
+$("statusTab").onclick=()=>{$("apply").classList.add("hide");$("status").classList.remove("hide");$("statusTab").classList.add("active");$("applyTab").classList.remove("active")};
+function isTemplate(s){s=s.trim().toLowerCase();return /^(тест|test|12345|asdf|qwerty|не знаю|просто так|хочу аккаунт|для общения)[.! ]*$/.test(s)||/(.)\1{8,}/.test(s)}
+$("form").onsubmit=async e=>{e.preventDefault();if(!valid(2))return;if(+$("captcha").value!==100){message("Завершите проверку ползунком.",true);return}
+const details=$("details").value.trim(),purpose=$("purpose").value.trim(),fast=Date.now()-started<8000;
+const suspicious=fast||isTemplate(details)||isTemplate(purpose);
+const features=[...document.querySelectorAll('[name=features]:checked')].map(x=>x.value);
+let score=100,flags=[];
+if(features.length!==2||features.some(x=>!CORRECT_FEATURES.includes(x))||CORRECT_FEATURES.some(x=>!features.includes(x))){score-=35;flags.push("Неверно ответил на вопросы о функциях")}
+if($("support").value!=="@pomosh"){score-=20;flags.push("Неверный канал поддержки")}
+if(details.length<15){score-=15;flags.push("Не указал достаточно деталей источника перехода")}
+if(suspicious){score-=30;flags.push("Подозрительно быстрое заполнение или шаблонный текст")}
+if(purpose.length<35){score-=10;flags.push("Слишком краткое объяснение цели использования")}
+score=Math.max(0,score);
+const payload={username:$("username").value.trim().replace(/^@/,""),display_name:$("display").value.trim(),source_type:$("source").value,source_details:details,external_contact:$("contact").value.trim()||null,quiz_answers:{features,support:$("support").value,purpose},trust_score:score,red_flags:flags,suspicious_speed:suspicious};
+$("send").disabled=true;message("Отправляем заявку…");
+try{const {data,error}=await db.rpc("submit_verification_request",{p_request:payload});if(error)throw error;if(!data?.success)throw new Error(data?.error||"Ошибка сохранения");message("Заявка отправлена! ID: "+data.id+". Проверяйте статус по своему нику.");$("form").reset();$("captchaValue").textContent="0%";showStep(0)}
+catch(err){message("Не удалось отправить: "+err.message,true)}finally{$("send").disabled=false}};
+$("check").onclick=async()=>{
+  const nick=$("lookup").value.trim().replace(/^@/,"");
+  if(!/^[a-zA-Z0-9_.-]{2,32}$/.test(nick)){
+    $("statusResult").textContent="Введите корректный ник.";
+    return;
+  }
+  const out=$("statusResult");
+  out.textContent="Проверяем…";
+  try{
+    const {data,error}=await db.rpc("get_verification_status",{p_username:nick});
+    if(error) throw error;
+
+    // SQL currently returns a flat object: {success:true, found:true, username, status...}
+    // Also accept the older wrapped shape: {request:{...}}.
+    const r=data?.request ?? (data?.found===true ? data : null);
+
+    if(!r){
+      out.textContent="Заявка с таким ником не найдена.";
+      return;
+    }
+
+    const map={
+      pending:["На рассмотрении ⏳","pending"],
+      approved:["Одобрено ✅","approved"],
+      rejected:["Отклонено ❌","rejected"]
+    };
+    const s=map[r.status]||map.pending;
+    out.innerHTML=`<div class="result">
+      <b>@${esc(r.username||nick)}</b>
+      <p><span class="pill ${s[1]}">${s[0]}</span></p>
+      ${r.trust_score!==undefined ? `<div class="hint">Trust Score: ${Number(r.trust_score)||0}%</div>` : ""}
+      <p>${esc(r.admin_note||"Комментарий модератора пока не добавлен.")}</p>
+    </div>`;
+  }catch(e){
+    out.textContent="Ошибка: "+(e.message||String(e));
+  }
+};
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+showStep(0);
+</script></body></html>

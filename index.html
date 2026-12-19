@@ -44,7 +44,7 @@
 const SUPABASE_URL="https://ifsokgkfatghsxeoqofl.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_WlIcNs2dJz_Se_wJEXM-FA_5IFGi8OL";
 /* ОБЯЗАТЕЛЬНО замените на две функции, которые действительно существуют в NEXUS */
-const CORRECT_FEATURES=["NBML","SBP"];
+const CORRECT_FEATURES=["NBML","MULTI"];
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const $=id=>document.getElementById(id);let current=0;const started=Date.now();
 const stepEls=[...document.querySelectorAll(".step")];
